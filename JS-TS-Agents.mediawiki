@@ -1,0 +1,22 @@
+== Javascript - Series Temporales - Navegadores que realizan la predicción ==
+El trabajo surge a raíz del pequeño arítculo que escribí para MAEB. En él, no había un claro ganador en la predicción de las ST a 15, 30, 45 y 60 minutos.
+
+Me propongo utilizar muchos algoritmos distintos, que cada cliente utilice el que elija (al azar).
+
+La filosofía es la siguiente:
+* El servidor enviará los datos conocidos: T_0 a T_n y, si existen, la mejor predicción hallada hasta el momento para T_n, esto es: T_n' y la predicción que el cliente que la encontró predijo para T_n+1, es decir, T_n+1 
+* Cada cliente predecirá el valor de T_n (conocido) y si es mejor que el que se había predicho, también predecirá T_n+1; es decir, cada cliente proporciona los valores T_n'' y T_n+1''
+* Dichas predicciones son enviadas al servidor, junto con el nombre del método que lo ha encontrado. 
+* La nueva mejor predicción se difunde entre los clientes usando SSE (Server-Sent Event). 
+
+Hay que tener en cuenta que tenemos muchos nodos, se pueden pedir datos en cualquier momento y se puede intentar predecir a 15, 30, 45 y 60 minutos.
+
+Dado que lo pienso siempre como una aplicación de cara al cliente final, he de tener en cuenta que en cada cliente siempre debe haber disponible una predicción para T_n+1, ya sea la generada por él, ya sea la que le ha venido dada por el servidor.
+
+== Fases de desarrollo ==
+# Crear el servidor. 
+#* Para ello usaré OpenShift, node.js y posiblemente MongoDB, aunque aún no he probado este último.
+#* He de probar que permite recibir nuevos datos, enviarlos y agregarlos por períodos de 15, 30, 45 y 60 minutos.
+# Crear los clientes.
+#* Deben ser capaces de requerir los datos, elegir un método, crear una predicción y enviarla al servidor.
+#* De cara a una visualización, sería ideal que pudiera verse en GoogleMaps la predicción.
