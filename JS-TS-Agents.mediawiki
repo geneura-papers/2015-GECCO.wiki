@@ -4,8 +4,8 @@ El trabajo surge a raíz del pequeño arítculo que escribí para MAEB. En él, 
 Me propongo utilizar muchos algoritmos distintos, que cada cliente utilice el que elija (al azar).
 
 La filosofía es la siguiente:
-* El servidor enviará los datos conocidos: T_0 a T_n y, si existen, la mejor predicción hallada hasta el momento para T_n, esto es: T_n' y la predicción que el cliente que la encontró predijo para T_n+1, es decir, T_n+1 
-* Cada cliente predecirá el valor de T_n (conocido) y si es mejor que el que se había predicho, también predecirá T_n+1; es decir, cada cliente proporciona los valores T_n'' y T_n+1''
+* El servidor enviará los datos conocidos: T_0 a T_n y, si existen, la mejor predicción hallada hasta el momento para T_n, esto es: T_n´ y la predicción que el cliente que la encontró predijo para T_n+1, es decir, T_n+1´
+* Cada cliente predecirá el valor de T_n (conocido) y si es mejor que el que se había predicho, también predecirá T_n+1; es decir, cada cliente proporciona los valores T_n´´ y T_n+1´´
 * Dichas predicciones son enviadas al servidor, junto con el nombre del método que lo ha encontrado. 
 * La nueva mejor predicción se difunde entre los clientes usando SSE (Server-Sent Event). 
 
