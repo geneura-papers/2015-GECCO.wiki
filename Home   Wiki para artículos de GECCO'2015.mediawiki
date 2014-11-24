@@ -8,5 +8,5 @@
 ** '''Advance registration''': May 4, 2015
 ** '''Conference''': July 11-15, 2015
 == Resúmenes artículos ==
-; js-ts-agents: 
+; [[JS TS Agents]]: 
 : Predicción de ST de datos del sipesca realizadas por clientes, con Javascript y pidiendo datos nodo por nodo. Usan distintos tipos de algoritmos, elegidos "al azar" de entre los disponibles por los clientes.
